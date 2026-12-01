@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Tracking List{% endblock %}
+
+{% block content %}
+<div class="p-4">
+
+    <!-- Display number of tracked events -->
+    <h1>Tracking List</h1>
+    <h2 class="text-muted">You are tracking {{ event_count }} events.</h2>
+
+    <div class="row">
+
+        <!-- Display events -->
+        {% for event in events %}
+        <div class="col-md-4">
+
+            <div class="card mb-3">
+
+                <!-- Image -->
+                <img src="{{ event.image_url }}" class="card-img-top" alt="{{ event.name }}">
+
+                <div class="card-body">
+
+                    <!-- Name, venue, address, city, state, date, time -->
+                    <h4>{{ event.name }}</h4>
+                    <h5>{{ event.venue }}</h5>
+                    <p>{{ event.city }}, {{ event.state }}</p>
+                    <h5>{{ event.date }} @ {{ event.time }}</h5>
+
+                    <!-- Find Tickets Button -->
+                    <a href="{{ event.ticket_url }}" target="_blank"
+                       class="btn btn-outline-primary mt-2 mb-3">
+                        <i class="bi bi-ticket-detailed"></i>
+                        Buy Tickets
+                    </a>
+
+                    <!-- Form to write notes about the event -->
+                    <form method="POST" action="{% url 'edit_event' event.id %}"
+                          class="d-inline">
+                        {% csrf_token %}
+
+                        <label class="form-label d-block">
+                            <strong>Notes</strong>
+                        </label>
+
+                        <textarea
+                            name="notes"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Add event notes here..."
+                        >{{ event.notes }}</textarea>
+
+                        <!-- Save Note Button -->
+                        <button
+                            type="submit"
+                            class="btn btn-outline-success mt-2">
+                            Save Note
+                        </button>
+                    </form>
+
+                    <!-- Remove Event Button -->
+                    <form method="POST" action="{% url 'delete_event' event.id %}"
+                        class="d-inline"
+                          onsubmit="return confirm('Are you sure you want to stop tracking this event?');">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-outline-danger mt-2">
+                            Remove Event
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

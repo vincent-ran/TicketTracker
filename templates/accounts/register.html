@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <!-- I acknowledge that the code below was modified from cs416f26 repository -->
+    <div class="row justify-content-center pt-5">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="display-3 text-center">Register</h1>
+                    <form action="{% url 'register_user' %}" method="post" novalidate>
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-outline-primary"><i class="fas fa-plus"></i> Register</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

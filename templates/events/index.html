@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <div class="container-fluid p-0">
+
+        <!-- Heading -->
+        <div class="bg-body text-center py-5 px-3">
+
+            <h1 class="display-3">Ticket Tracker</h1>
+            <h2 class="fs-1">Quickly find tickets around you</h2>
+
+            <!-- Search forms -->
+            <div class="row justify-content-center mt-5">
+
+                <div class="col-md-8">
+
+                    <form method="GET" class="input-group">
+
+                        <input
+                                type="text"
+                                name="keyword"
+                                class="form-control"
+                                list="genres"
+                                placeholder="Type to search by genre">
+
+                        <datalist id="genres">
+                            <option value="Music">
+                            <option value="Sports">
+                            <option value="Theater">
+                            <option value="Family">
+                            <option value="Arts & Theater">
+                            <option value="Concerts">
+                            <option value="Comedy">
+                            <option value="Dance">
+                        </datalist>
+
+                        <input
+                                type="text"
+                                name="city"
+                                class="form-control"
+                                placeholder="Enter a city e.g., Hartford">
+
+                        <button
+                                type="submit"
+                                class="btn btn-primary">
+                            Search
+                        </button>
+
+                    </form>
+
+                    {% if error %}
+                        <div class="alert alert-danger mt-3">
+                            {{ error }} </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Display results -->
+        <div class="container mt-4">
+
+            <div class="bg-body shadow p-4 rounded">
+
+                <!-- Display number of events returned -->
+                {% if searched %}
+                    <h2 id="eventCount" class="text-muted mb-4">
+                        {{ event_count }} events found</h2>
+                {% endif %}
+
+                <div id="results" class="mt-8"></div>
+
+                <!-- Display events -->
+                {% for event in events %}
+
+                    <div class="card mb-3 shadow-sm">
+
+                        <div class="row g-0 align-items-start">
+
+                            <!-- Image -->
+                            <div class="col-12 col-md-12 col-lg-3 col-xl-3">
+                                <img src="{{ event.image }}"
+                                     class="img-fluid rounded-start w-100"
+                                     style="height:300px;
+                                    object-fit: cover;"
+                                     alt="{{ event.name }}">
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <!-- Name, venue, address, city, state -->
+                                <div class="card-body">
+                                    <h3 class="card-title pt-5 pb-5">{{ event.name }}</h3>
+                                    <h5 class="text-muted">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                        {{ event.venue }}
+                                    </h5>
+                                    <p class="mb-0 text-muted">{{ event.address }}</p>
+                                    <p class="text-muted">{{ event.city }}, {{ event.state }}</p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3 p-3">
+
+                                <div class="card-body text-end">
+
+                                    <!-- Date and time -->
+                                    <h4 class="text-primary-emphasis">{{ event.date }}</h4>
+                                    <h4 class="text-primary-emphasis">{{ event.time }}</h4>
+
+                                    <!-- Find Tickets Button -->
+                                    <a href="{{ event.ticket_url }}" target="_blank"
+                                       class="btn btn-outline-primary mt-3">
+                                        <i class="bi bi-ticket-detailed"></i>
+                                        Find Tickets
+                                    </a>
+
+                                    <!-- Event Tracking Button:
+                                         - Adapts text/state based on user authentication
+                                         - Toggles event tracking on click -->
+                                    {% if user.is_authenticated %}
+                                        {% if event.event_id in tracked_event_ids %}
+
+                                            <!-- Tracked Toggle Button -->
+                                            <form method="POST" action="{% url 'untrack_event' event.event_id%}">
+                                                {% csrf_token %}
+
+                                                <input type="hidden" name="event_id" value="{{ event.event_id }}">
+
+                                                <button type="submit" class="btn btn-success mt-2">
+                                                    ✅ Tracked
+                                                </button>
+                                            </form>
+
+                                        {% else %}
+
+                                            <!-- Track Button -->
+                                            <form method="POST" action="{% url 'track_event' %}">
+                                                {% csrf_token %}
+
+                                                <input type="hidden" name="event_id" value="{{ event.event_id }}">
+                                                <input type="hidden" name="name" value="{{ event.name }}">
+                                                <input type="hidden" name="venue" value="{{ event.venue }}">
+                                                <input type="hidden" name="city" value="{{ event.city }}">
+                                                <input type="hidden" name="state" value="{{ event.state }}">
+                                                <input type="hidden" name="address" value="{{ event.address }}">
+                                                <input type="hidden" name="date" value="{{ event.raw_date }}">
+                                                <input type="hidden" name="time" value="{{ event.raw_time }}">
+                                                <input type="hidden" name="image_url" value="{{ event.image }}">
+                                                <input type="hidden" name="ticket_url" value="{{ event.ticket_url }}">
+
+                                                <button type="submit" class="btn btn-outline-success mt-2">
+                                                    Track
+                                                </button>
+
+                                            </form>
+
+                                        {% endif %}
+                                    {% else %}
+
+                                        <!-- Login to Track Button -->
+                                        <a href="{% url 'login_user' %}"
+                                           class="btn btn-outline-success mt-2">
+                                            Login to Track
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}
+
