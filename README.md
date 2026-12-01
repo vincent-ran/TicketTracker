@@ -1,4 +1,4 @@
-# TicketProject
+# TicketTracker
 
 A Django web application that allows users to search for events using the Ticketmaster API, track events of interest, and save notes.
 
