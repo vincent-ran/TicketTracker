@@ -60,12 +60,10 @@
                                                 class="dropdown-item text-danger">
                                             Delete Account
                                         </button>
-
                                     </form>
                                 </li>
                             </ul>
                         </li>
-                        </ul>
 
                     <!-- New user options -->
                     {% else %}
@@ -73,14 +71,18 @@
                             <a class="btn btn-light" href="{% url 'login_user' %}">Login</a>
                         </li>
                         <li class="nav-item mx-1">
-                        <a class="btn btn-light" href="{% url 'register_user' %}">Register</a>
+                            <a class="btn btn-light" href="{% url 'register_user' %}">Register</a>
                         </li>
                     {% endif %}
 
                     <!-- Toggle dark mode -->
-                    <button id="darkModeBtn" type="button" class="btn text-white border-0"
+                    <li class="nav-item">
+                        <button id="darkModeBtn" type="button" class="btn text-white border-0"
                             title="Switch Theme"><i id="themeIcon" class="bi bi-moon-fill"></i>
-                    </button>
+                        </button>
+                    </li>
+                </ul>
+
             </div>
         </div>
     </nav>
