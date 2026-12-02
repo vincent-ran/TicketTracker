@@ -8,3 +8,4 @@ idna
 requests
 sqlparse
 urllib3
+python-dotenv
